@@ -1,0 +1,36 @@
+const fs = require('fs');
+const path = require('path');
+
+const root = path.resolve(__dirname, '..');
+const slug = 'chat-online-londrina-sem-cadastro-conversar-agora';
+const title = 'Chat Online em Londrina sem Cadastro: Converse Agora';
+const date = '2026-12-09';
+const excerpt = 'Veja como entrar em um chat online em Londrina sem cadastro, começar a conversar agora e proteger sua privacidade desde o primeiro contato.';
+const content = `<p>Quer entrar em um <strong>chat online em Londrina sem cadastro</strong> e conversar agora? Abra o Disque Amizade no navegador, escolha um apelido que não revele seus dados e comece pelo texto. Você pode falar sobre Londrina, o norte do Paraná, música, estudos, trabalho ou interesses em comum sem publicar seu endereço ou localização. O Disque Amizade é freemium: há recursos básicos que podem estar disponíveis sem custo e também opções premium.</p>
+<h2>Como começar a conversar em Londrina</h2><ol><li>Abra o Disque Amizade no celular ou computador.</li><li>Escolha um apelido novo, sem nome completo, telefone, bairro ou usuário de outra rede social.</li><li>Procure uma conversa sobre Londrina, o norte do Paraná ou um assunto de que você goste, quando disponível.</li><li>Envie uma pergunta concreta, como “qual lugar público da cidade você recomenda?”, em vez de apenas “oi”.</li><li>Continue somente se houver respeito. Bloqueie, denuncie e saia se alguém ultrapassar seus limites.</li></ol>
+<p>“Sem cadastro” reduz o atrito para começar, mas não significa anonimato absoluto. Mensagens podem ser copiadas, telas podem ser gravadas e serviços online podem processar dados técnicos. Use um apelido discreto, compartilhe pouco e avance no seu ritmo.</p>
+<h2>Como puxar assunto sem revelar onde você mora</h2><p>Referências locais ajudam a quebrar o gelo sem expor sua rotina. Fale sobre o Lago Igapó, gastronomia paranaense, música, futebol, universidade, trabalho, viagens ou lugares públicos de Londrina. Você pode mencionar a cidade e a região sem dizer seu bairro, endereço, trajeto ou onde estará naquele momento.</p><p>Conte algo pequeno sobre um interesse, faça uma pergunta aberta e observe se a outra pessoa demonstra curiosidade e respeito na mesma medida. Uma boa conversa não exige que você prove exatamente onde mora.</p>
+<h2>Checklist de privacidade</h2><table><thead><tr><th>Faça</th><th>Evite</th></tr></thead><tbody><tr><td>Use apelido e imagem que não identifiquem outros perfis</td><td>Nome completo, telefone, endereço ou localização em tempo real</td></tr><tr><td>Fale de interesses e locais públicos</td><td>Bairro, trabalho, escola ou trajeto diário</td></tr><tr><td>Comece pelo texto e avance no seu ritmo</td><td>Ligar câmera ou microfone por pressão</td></tr><tr><td>Bloqueie e denuncie perfis abusivos</td><td>Links, arquivos, códigos, dinheiro ou fotos íntimas</td></tr></tbody></table>
+<h2>Texto, voz ou vídeo: qual escolher?</h2><p>O texto oferece mais controle e revela menos. O áudio expõe sua voz e os sons ao redor. O vídeo mostra seu rosto, ambiente e objetos que podem indicar sua localização. Troque de formato porque você quer — uma conversa simpática nunca cria obrigação de passar WhatsApp ou ligar a câmera.</p>
+<h2>Sinais de alerta em um chat sem cadastro</h2><p>Desconfie de quem pede dinheiro, código de autenticação, foto íntima ou localização logo no início. Links de “verificação”, promessas de prêmio, ameaças e pressão para migrar imediatamente para outro aplicativo também são sinais de risco. Pare de responder, bloqueie e denuncie. Não abra arquivos nem instale nada enviado por desconhecidos.</p>
+<h2>Erros comuns</h2><ul><li>Confundir “sem cadastro” com “sem riscos”.</li><li>Reutilizar o mesmo apelido e foto das redes sociais.</li><li>Compartilhar bairro, trajeto ou local de trabalho para provar que é de Londrina.</li><li>Migrar para outro aplicativo antes de existir confiança.</li><li>Presumir que todos os recursos são 100% gratuitos.</li></ul>
+<h2>Experimente o Disque Amizade</h2><p>Se você quer conversar agora com pessoas de Londrina ou de qualquer lugar do Brasil, entre pelo navegador, escolha um apelido e comece com um assunto leve. O Disque Amizade é freemium e você controla o ritmo da interação.</p><p><strong>Abra o Disque Amizade e dê o primeiro “oi”.</strong></p>
+<h2>Perguntas frequentes</h2><h3>Posso usar o chat pelo celular?</h3><p>Sim. Abra o site no navegador e permita câmera ou microfone apenas se decidir usar esses recursos.</p><h3>Preciso informar meu bairro?</h3><p>Não. Dizer que você procura pessoas de Londrina já é suficiente. Não compartilhe endereço, localização exata ou rotina.</p><h3>Chat sem cadastro é anônimo?</h3><p>Não existe anonimato absoluto. Um apelido reduz sua exposição, mas não elimina cópias de mensagens ou dados técnicos.</p><h3>O Disque Amizade é 100% gratuito?</h3><p>Não. É freemium, com recursos básicos que podem estar disponíveis sem custo e opções premium.</p>`;
+const wordCount = content.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length;
+const indexPath = path.join(root, 'public/blog-posts/index.json');
+const index = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
+if (index.some(p => p.slug === slug || p.title.toLowerCase() === title.toLowerCase())) throw new Error('duplicate article');
+const post = { slug, title, excerpt, content, body: content, category: 'cidades', tags: ['chat online Londrina', 'chat sem cadastro', 'bate papo Londrina', 'chat grátis sem cadastro', 'conversar agora'], author: 'Disque Amizade', date, lastModified: date, readTime: Math.max(5, Math.round(wordCount / 155)), wordCount, image: '/blog-images/salas-de-chat-por-cidade-brasil.png', coverImage: '/blog-images/salas-de-chat-por-cidade-brasil.png', relatedSlugs: ['chat-online-parana-sem-cadastro-conversar-agora', 'chat-online-sem-cadastro-no-computador', 'chat-gratis-sem-cadastro-como-entrar-agora'] };
+index.unshift(post);
+fs.writeFileSync(indexPath, JSON.stringify(index, null, 2) + '\n');
+const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${title} | Disque Amizade</title><meta name="description" content="${excerpt}"><link rel="canonical" href="https://disqueamizade.com.br/blog/${slug}"></head><body><main><h1>${title}</h1><article>${content}</article></main></body></html>`;
+fs.writeFileSync(path.join(root, 'public/blog-posts', `${slug}.html`), html);
+
+const domain = 'https://disqueamizade.com.br';
+const staticRoutes = ['', '/sobre', '/servicos', '/contato', '/termos', '/privacidade', '/blog', '/roleta-online', '/video-chat', '/salas'];
+let sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
+for (const route of staticRoutes) sitemap += `  <url>\n    <loc>${domain}${route}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
+for (const item of index) sitemap += `  <url>\n    <loc>${domain}/blog/${item.slug}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>\n`;
+sitemap += '</urlset>\n';
+fs.writeFileSync(path.join(root, 'public/sitemap.xml'), sitemap);
+console.log(JSON.stringify({ slug, title, wordCount }));
